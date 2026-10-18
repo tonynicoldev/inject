@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>SQL Injection Demo</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <h2>Find Employee</h2>
+
+    <form method="GET" action="http://localhost:3000/name">
+
+      <label for="first_name">First Name</label>
+      <input id="name" name="firstName" type="text" required value="Emily" 
+      title="Enter a name as a single word which may contain numbers and _. No more than 20 characters. (e.g. John, john_John_12).">
+
+      <label for="last_name">Last Name</label>
+      <input id="name" name="lastName" type="text" required value="Shaw" 
+      title="Enter a name as a single word which may contain numbers and _. No more then 20 characters. (e.g. John, john_John_12).">
+
+      <!-- pattern="^[A-Za-z0-9_]{1,20}$" -->
+
+      <label for="age">Age</label>
+      <input id="name" name="age" type="text" required value="27" 
+      title="Enter an age between 18 and 150.">
+
+      <!-- <label for="email">Email</label>
+    <input id="email" name="email" type="email" required value="tony@here.com" 
+      title="Enter a valid email address (e.g. name@example.com)."> -->
+
+      <button type="submit">Submit Data</button>
+    </form>
+
+    <h2>File Upload</h2>
+
+    <form method="POST" enctype="multipart/form-data" action="http://localhost:3000/upload">
+
+      <label for="file">Upload File</label>
+      <input name="uploadFile" type="file" required>
+
+      <label for="name">item</label>
+      <input name="item" type="text" required value="whatever">
+
+      <button type="submit">Upload File</button>
+    </form>
+
+  </body>
+
+</html>
