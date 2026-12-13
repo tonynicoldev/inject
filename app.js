@@ -12,8 +12,8 @@ app.use(express.static("./public"))
 let connection
 let connectionStr = {
   host: 'localhost',
-  user: 'admin',            // Remember to create a user for your database
-  password: 'admin',
+  user: 'root',            // Remember to create a user for your database
+  password: 'root',
   database: 'basic',
   port: '3306',
   multipleStatements: true  // Enable for multiple queries in one call
@@ -52,6 +52,7 @@ async function connectToDatabase() {
 
 app.get('/name', async (req, res) => {
   const sql = `SELECT * FROM names WHERE first_name = '${req.query.firstName}' and last_name = '${req.query.lastName}' and age = ${Number(req.query.age)}`
+  // const sql = `SELECT * FROM names WHERE last_name = '${req.query.lastName}'`
 
   try {
     
